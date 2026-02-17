@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KENZI STORE - Premium Shop</title>
+    <!-- Menggunakan Font Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Menggunakan FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & DASAR --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* --- BACKGROUND ANIMATION (Biru Glor) --- */
+        .background-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, #001f3f 0%, #000000 70%);
+            z-index: -2;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: #00e5ff;
+            top: -50px;
+            left: -50px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: #2979ff;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 50px); }
+        }
+
+        /* --- CONTAINER UTAMA --- */
+        .container {
+            text-align: center;
+            z-index: 1;
+            padding: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* --- LOGO / TITLE --- */
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 
+                0 0 10px #00e5ff,
+                0 0 20px #00e5ff,
+                0 0 40px #2979ff;
+            animation: pulse 2s infinite;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #b3e5fc;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 10px #00e5ff, 0 0 20px #00e5ff; }
+            50% { text-shadow: 0 0 20px #2979ff, 0 0 40px #2979ff, 0 0 60px #2979ff; }
+        }
+
+        /* --- TOMBOL --- */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn {
+            position: relative;
+            display: inline-block;
+            padding: 18px 40px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #00e5ff;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #00e5ff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 350px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+        }
+
+        .btn:hover {
+            background: #00e5ff;
+            color: #000;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.8);
+            transform: translateY(-3px);
+        }
+
+        .btn i {
+            margin-right: 10px;
+        }
+
+        /* Efek partikel saat hover */
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: 50px;
+            font-size: 0.8rem;
+            color: #546e7a;
+        }
+
+        /* --- MUSIC PLAYER CONTROL --- */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #000;
+            border: 2px solid #00e5ff;
+            color: #00e5ff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+            transition: all 0.3s;
+            animation: spin-slow 4s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .music-btn.playing {
+            animation-play-state: running;
+            background: #00e5ff;
+            color: #000;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes spin-slow {
+            100% { transform: rotate(360deg); }
+        }
+
+        .music-label {
+            position: absolute;
+            bottom: 60px;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            color: #fff;
+            border: 1px solid #333;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .music-control:hover .music-label {
+            opacity: 1;
+        }
+
+        /* Responsiveness untuk Mobile */
+        @media (min-width: 768px) {
+            .button-group {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .logo {
+                font-size: 6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="background-glow"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <h1 class="logo">KENZI STORE</h1>
+        <p class="subtitle">Best Digital Tools & Services</p>
+
+        <div class="button-group">
+            <!-- Tombol 1 -->
+            <a href="https://t.me/JEMBUTANLU" class="btn" target="_blank">
+                <i class="fa-solid fa-server"></i> BUY PANEL
+            </a>
+
+            <!-- Tombol 2 -->
+            <a href="https://t.me/JEMBUTANLU" class="btn" target="_blank">
+                <i class="fa-brands fa-linux"></i> BUY TOOLS TERMUX
+            </a>
+
+            <!-- Tombol 3 -->
+            <a href="https://t.me/JEMBUTANLU" class="btn" target="_blank">
+                <i class="fa-solid fa-bug"></i> BUY APK BUG
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2023 KENZI STORE. All Rights Reserved.
+        </footer>
+    </main>
+
+    <!-- Audio Element (Garam Dan Madu) -->
+    <!-- Menggunakan link eksternal contoh. Ganti src dengan file mp3 yang valid jika ada. -->
+    <audio id="bgMusic" loop>
+        <!-- Ini adalah link placeholder lagu pop Indonesia. Jika tidak berjalan, ganti dengan link MP3 langsung -->
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <!-- Music Control Button -->
+    <div class="music-control">
+        <div class="music-label">Playing: Garam Dan Madu</div>
+        <button id="musicToggle" class="music-btn" onclick="toggleMusic()">
+            <i class="fa-solid fa-play"></i>
+        </button>
+    </div>
+
+    <script>
+        // Logika untuk Pemutar Musik
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicToggle');
+        const icon = musicBtn.querySelector('i');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-play');
+                musicBtn.classList.remove('playing');
+            } else {
+                music.play().then(() => {
+                    icon.classList.remove('fa-play');
+                    icon.classList.add('fa-pause');
+                    musicBtn.classList.add('playing');
+                }).catch(error => {
+                    console.log("Autoplay dicegah oleh browser, silakan klik tombol.");
+                    alert("Klik OK untuk memutar musik (Kebijakan Browser mungkin membutuhkan interaksi pengguna terlebih dahulu).");
+                    music.play();
+                    icon.classList.remove('fa-play');
+                    icon.classList.add('fa-pause');
+                    musicBtn.classList.add('playing');
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Mencoba memutar musik otomatis saat halaman dimuat (catatan: sering diblokir browser modern)
+        window.addEventListener('load', () => {
+            // Kita tidak memaksa autoplay penuh agar tidak mengganggu UX, 
+            // tapi kita siapkan audionya.
+            console.log("Kenzi Store Siap. Musik siap dimainkan.");
+        });
+    </script>
+</body>
+</html>
